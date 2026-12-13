@@ -12,18 +12,18 @@ th{font-size:12px;color:#555;font-weight:normal} .cd{color:#888;font-size:12px} 
 .card{border:1px solid #ddd;border-radius:8px;padding:8px 10px;margin:8px 0;font-size:14px;line-height:1.6}
 .tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:10px;background:#eee;color:#555}
 .m2{background:#fde8e8;color:#b00} .n225{background:#fff3cd;color:#8a6d00} .m1{background:#e6f0fb;color:#06a} .hitt{background:#b00;color:#fff}
-.warn{color:#b60} .sell{color:#fff;background:#b00;padding:1px 6px;border-radius:4px;font-weight:bold} .keep{color:#070}
+.dd{background:#0a7d3b;color:#fff;font-weight:bold} .warn{color:#b60} .sell{color:#fff;background:#b00;padding:1px 6px;border-radius:4px;font-weight:bold} .keep{color:#070}
 input,select,button{font-size:15px}
 </style></head><body>
 <h1>引け前チェック(乖離-30%・急騰後の押し目)</h1>
-<div class="sub">作成 12/13 14:36 ・ 最後の終値(12/11)で計算。-30%ラインは次の営業日用 ・ 対象 1667銘柄(一覧: JPX)</div>
+<div class="sub">作成 12/13 15:44 ・ 最後の終値(12/11)で計算。-30%ラインは次の営業日用 ・ 対象 1667銘柄(一覧: JPX)</div>
 
 <h2 style="margin-top:14px">今日やること(次の営業日(12/14)の買い)</h2>
 <div class="rule">保証金(万円) <input id="mg" type="number" inputmode="decimal" style="width:6em" oninput="render()" placeholder="例 340">
  1枠 <input id="pc" type="number" inputmode="decimal" style="width:3.5em" oninput="render()">%(保証金の)<br>
 <span id="slotinfo"></span><br>
 <span class="sub">保証金 = SBIの画面の委託保証金(現金+株の評価x0.8)。入れた数字はこのスマホの中だけに保存され、ページには載りません。</span></div>
-<p class="sub">空き枠の数だけ、上から順に入れる(乖離-30%を先・次に押し目買い)。判断は14:50ごろSBIアプリの値段で(このページは約20分遅れ)。合計7枠まで。持っている銘柄は売って入れ替えない。株数は1枠に一番近い100株単位(切り上げもある)。100株が1枠の1.5倍を超える銘柄は見送って次の候補へ。5日の値幅が1.5%以下の銘柄(TOB・MBOで値段が張り付いている)は候補から外す。黄色の「日経225」「225」の印=日経225の銘柄(対象はTOPIX全体のまま。225の銘柄にも同じ合図が出る)。</p>
+<p class="sub">空き枠の数だけ、上から順に入れる(乖離-30%を先・次に押し目買い)。判断は14:50ごろSBIアプリの値段で(このページは約20分遅れ)。合計7枠まで。持っている銘柄は売って入れ替えない。株数は1枠に一番近い100株単位(切り上げもある)。100株が1枠の1.5倍を超える銘柄は見送って次の候補へ。5日の値幅が1.5%以下の銘柄(TOB・MBOで値段が張り付いている)は候補から外す。乖離-30%は、その日が一文字ストップ安なら買わない。緑の<span class="tag dd">◎D</span>は乖離-30%の中で過去の成績が良かった側(場中の下げ)。黄色の「日経225」「225」の印=日経225の銘柄(対象はTOPIX全体のまま。225の銘柄にも同じ合図が出る)。</p>
 <div id="cands"></div>
 <h2>持っている銘柄(売るかどうか)</h2>
 <div id="hold"></div>
@@ -36,7 +36,7 @@ input,select,button{font-size:15px}
 <h1 style="margin-top:28px">25日線乖離-30%(くわしい表)</h1>
 <div class="sub">-30%ライン = 次の営業日に、この値段以下で引ければ乖離-30%以下になる値段</div>
 <div class="hit"><h2>-30%以下(0銘柄)</h2><p class='none'>なし</p></div>
-<h2>-30%に近い順(10銘柄)</h2><table><tr><th>銘柄</th><th>今の値</th><th>乖離</th><th>-30%ライン</th><th>あと</th><th>代金</th></tr><tr><td><b>ペプチドリーム</b><br><span class='cd'>4587</span></td><td>825</td><td class='dv'>-23.4%</td><td class='ln'>745</td><td>-9.6%</td><td>13億</td></tr><tr><td><b>フリー</b><br><span class='cd'>4478</span></td><td>2,700</td><td class='dv'>-21.1%</td><td class='ln'>2,333</td><td>-13.6%</td><td>24億</td></tr><tr><td><b>デジタルガレージ</b><br><span class='cd'>4819</span></td><td>1,693</td><td class='dv'>-20.5%</td><td class='ln'>1,470</td><td>-13.2%</td><td>5億</td></tr><tr><td><b>Ｓｙｎｓｐｅｃｔｉｖｅ</b><br><span class='cd'>290A</span></td><td>749</td><td class='dv'>-20.1%</td><td class='ln'>643</td><td>-14.1%</td><td>15億</td></tr><tr><td><b>日本エム・ディ・エム</b><br><span class='cd'>7600</span></td><td>219</td><td class='dv'>-19.9%</td><td class='ln'>186</td><td>-15.0%</td><td>1億</td></tr><tr><td><b>アンビスホールディングス</b><br><span class='cd'>7071</span></td><td>228</td><td class='dv'>-18.5%</td><td class='ln'>191</td><td>-16.0%</td><td>1億</td></tr><tr><td><b>ツバキ・ナカシマ</b><br><span class='cd'>6464</span></td><td>156</td><td class='dv'>-17.4%</td><td class='ln'>128</td><td>-17.7%</td><td>2億</td></tr><tr><td><b>楽天銀行</b><br><span class='cd'>5838</span></td><td>3,729</td><td class='dv'>-16.9%</td><td class='ln'>3,067</td><td>-17.7%</td><td>163億</td></tr><tr><td><b>ＧＭＯインターネット</b><br><span class='cd'>4784</span></td><td>313</td><td class='dv'>-15.4%</td><td class='ln'>256</td><td>-18.3%</td><td>8億</td></tr><tr><td><b>グロービング</b><br><span class='cd'>277A</span></td><td>1,452</td><td class='dv'>-15.0%</td><td class='ln'>1,174</td><td>-19.2%</td><td>3億</td></tr></table>
+<h2>-30%に近い順(10銘柄)</h2><table><tr><th>銘柄</th><th>今の値</th><th>乖離</th><th>-30%ライン</th><th>あと</th><th>代金</th></tr><tr><td><b>ペプチドリーム</b><br><span class='cd'>4587</span><br><span class='tag dd'>◎D 場中の下げ</span></td><td>825</td><td class='dv'>-23.4%</td><td class='ln'>745</td><td>-9.6%</td><td>13億</td></tr><tr><td><b>フリー</b><br><span class='cd'>4478</span><br><span class='tag'>窓の下げ</span></td><td>2,700</td><td class='dv'>-21.1%</td><td class='ln'>2,333</td><td>-13.6%</td><td>24億</td></tr><tr><td><b>デジタルガレージ</b><br><span class='cd'>4819</span><br><span class='tag dd'>◎D 場中の下げ</span></td><td>1,693</td><td class='dv'>-20.5%</td><td class='ln'>1,470</td><td>-13.2%</td><td>5億</td></tr><tr><td><b>Ｓｙｎｓｐｅｃｔｉｖｅ</b><br><span class='cd'>290A</span><br><span class='tag dd'>◎D 場中の下げ</span></td><td>749</td><td class='dv'>-20.1%</td><td class='ln'>643</td><td>-14.1%</td><td>15億</td></tr><tr><td><b>日本エム・ディ・エム</b><br><span class='cd'>7600</span><br><span class='tag dd'>◎D 場中の下げ</span></td><td>219</td><td class='dv'>-19.9%</td><td class='ln'>186</td><td>-15.0%</td><td>1億</td></tr><tr><td><b>アンビスホールディングス</b><br><span class='cd'>7071</span><br><span class='tag'>窓の下げ</span></td><td>228</td><td class='dv'>-18.5%</td><td class='ln'>191</td><td>-16.0%</td><td>1億</td></tr><tr><td><b>ツバキ・ナカシマ</b><br><span class='cd'>6464</span><br><span class='tag dd'>◎D 場中の下げ</span></td><td>156</td><td class='dv'>-17.4%</td><td class='ln'>128</td><td>-17.7%</td><td>2億</td></tr><tr><td><b>楽天銀行</b><br><span class='cd'>5838</span><br><span class='tag'>窓の下げ</span></td><td>3,729</td><td class='dv'>-16.9%</td><td class='ln'>3,067</td><td>-17.7%</td><td>163億</td></tr><tr><td><b>ＧＭＯインターネット</b><br><span class='cd'>4784</span><br><span class='tag dd'>◎D 場中の下げ</span></td><td>313</td><td class='dv'>-15.4%</td><td class='ln'>256</td><td>-18.3%</td><td>8億</td></tr><tr><td><b>グロービング</b><br><span class='cd'>277A</span><br><span class='tag'>窓の下げ</span></td><td>1,452</td><td class='dv'>-15.0%</td><td class='ln'>1,174</td><td>-19.2%</td><td>3億</td></tr></table>
 <h2>使い方(検証した形)</h2>
 <div class="rule">
 0. PF(プロフィットファクター)=勝った額の合計÷負けた額の合計。ペイオフレシオ=1回の平均の勝ち÷平均の負け。どちらも1より大きければ良い。<br>
@@ -44,9 +44,11 @@ input,select,button{font-size:15px}
 2. 1枠=保証金の20%。押し目買いと合わせて最大7枠(同じ日は乖離-30%を先、多いときは乖離の深い順)。<br>
 3. 毎日、終値が25日線以上になったら、翌朝の寄りで売る。<br>
 4. 買った日の翌営業日から数えて20営業日目の終値までに戻らなければ、翌朝の寄りで売る。損切りはしない。<br>
+5. <b>除く</b>: その日が<b>一文字ストップ安</b>(寄りからずっとストップ安に張り付いたまま=始値・高値・安値・今の値が全部同じ)なら買わない(B)。場中の表示では灰色になり、候補から外れる。<br>
+6. <b>印</b>: <span class="tag dd">◎D 場中の下げ</span> = 直近20日の下げが、窓(前日の引け→寄り)より場中(寄り→引け)で大きかった銘柄。過去はこちらのほうが1回の成績が良かった。<span class="tag">窓の下げ</span> = 窓で下げた銘柄(買ってよいが、過去の成績は◎より下)。引け後の表示は今日までの20日で見た目安(次の営業日の値動きで変わることがある)。<br>
 対象: TOPIX構成銘柄、20日平均の売買代金1億円以上・株価100円以上。
 </div>
-<p class="sub">2023年以降の検証(今のTOPIX銘柄だけ・コスト込み・税金なし): 10枠で+1,111万円、勝率70%、83件、<b>PF4.00・ペイオフレシオ1.72</b>(平均の勝ち+25.5万円/負け-14.8万円、1枠100万円)。2026年のPFは1.78。生き残りの偏りがあり甘めの数字。過去の検証で、投資助言ではありません。</p>
+<p class="sub">検証(今のTOPIX銘柄だけ・コスト込み・税金なし、10枠・1枠100万円): <b>B(一文字ストップ安を除く・今の形)</b> 2023年以降 +1,154万円・勝率71%・83件・<b>PF4.29・ペイオフ1.74</b>、2016〜2022年 +566万円・PF1.80・ペイオフ1.58。<b>D(◎の銘柄だけ)</b> 2023年以降 +968万円・勝率74%・62件・<b>PF5.49・ペイオフ1.91</b>(1回平均+15.6%)、2016〜2022年 +758万円・勝率66%・PF3.00(1回平均+9.1%)。Dは件数が少ないので合計はBより少ないこともある。BとDは結果を見てから選んだ形で追試前。生き残りの偏りがあり甘めの数字。過去の検証で、投資助言ではありません。</p>
 
 <h1 style="margin-top:28px">急騰後の押し目買い(+25%・5日線割れ)</h1>
 <div class="sub">5日線割れライン = 次の営業日に、この値段より下で引ければ合図になる値段</div>
@@ -99,7 +101,7 @@ function render(){
       `終値が<b>${yen(c.price*0.8)}円以下</b>(-20%)で翌朝の寄りで損切り。どちらもなければ<b>${md(c.cut)}</b>の翌朝の寄りで売る(40営業日)。`+
       `<br><span class='sub'>引けで買えなかったら、翌朝の寄りで買ってもよい(ただし過去の成績は引けより低い)。利確・損切りの値段は、実際の買値 x1.3 / x0.8 で決まる。下の「持っている銘柄」に入れると自動で出る。</span>`;
     h += `<div class='card'><div><b>${i+1}. ${c.name}</b> <span class='cd'>${c.code}</span> ${c.n225?"<span class='tag n225'>日経225</span> ":""}`+
-         `<span class='tag m${c.m}'>${c.m===2?"乖離-30%":"押し目買い"}</span> ${mark}</div>`+
+         `<span class='tag m${c.m}'>${c.m===2?"乖離-30%":"押し目買い"}</span> ${c.m===2?(c.d?"<span class='tag dd'>◎D 場中の下げ</span> ":"<span class='tag'>窓の下げ</span> "):""}${mark}</div>`+
          `<div class='sub'>今の値 ${yen(c.price)}円${c.m===2?` ・ 乖離${(c.dev*100).toFixed(1)}%`:` ・ 10日の最大乖離+${(c.md*100).toFixed(0)}% ・ 半年の上げ${c.up>=0?"+":""}${(c.up*100).toFixed(0)}%`}</div><div>${rule}</div></div>`;
   });
   $("#cands").innerHTML = h;
