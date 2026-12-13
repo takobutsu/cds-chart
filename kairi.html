@@ -16,14 +16,14 @@ th{font-size:12px;color:#555;font-weight:normal} .cd{color:#888;font-size:12px} 
 input,select,button{font-size:15px}
 </style></head><body>
 <h1>引け前チェック(乖離-30%・急騰後の押し目)</h1>
-<div class="sub">作成 12/13 11:32 ・ 最後の終値(12/11)で計算。-30%ラインは次の営業日用 ・ 対象 1667銘柄(一覧: JPX)</div>
+<div class="sub">作成 12/13 12:00 ・ 最後の終値(12/11)で計算。-30%ラインは次の営業日用 ・ 対象 1667銘柄(一覧: JPX)</div>
 
 <h2 style="margin-top:14px">今日やること(次の営業日(12/14)の買い)</h2>
 <div class="rule">保証金(万円) <input id="mg" type="number" inputmode="decimal" style="width:6em" oninput="render()" placeholder="例 340">
  1枠 <input id="pc" type="number" inputmode="decimal" style="width:3.5em" oninput="render()">%(保証金の)<br>
 <span id="slotinfo"></span><br>
 <span class="sub">保証金 = SBIの画面の委託保証金(現金+株の評価x0.8)。入れた数字はこのスマホの中だけに保存され、ページには載りません。</span></div>
-<p class="sub">空き枠の数だけ、上から順に入れる(乖離-30%を先・次に押し目買い)。判断は14:50ごろSBIアプリの値段で(このページは約20分遅れ)。合計7枠まで。持っている銘柄は売って入れ替えない。黄色の「日経225」「225」の印=日経225の銘柄(対象はTOPIX全体のまま。225の銘柄にも同じ合図が出る)。</p>
+<p class="sub">空き枠の数だけ、上から順に入れる(乖離-30%を先・次に押し目買い)。判断は14:50ごろSBIアプリの値段で(このページは約20分遅れ)。合計7枠まで。持っている銘柄は売って入れ替えない。株数は1枠に一番近い100株単位(切り上げもある)。100株が1枠の1.5倍を超える銘柄は見送って次の候補へ。黄色の「日経225」「225」の印=日経225の銘柄(対象はTOPIX全体のまま。225の銘柄にも同じ合図が出る)。</p>
 <div id="cands"></div>
 <h2>持っている銘柄(売るかどうか)</h2>
 <div id="hold"></div>
@@ -83,9 +83,12 @@ function render(){
   let h = "";
   if (!C.length) h = "<p class='none'>今は買いの候補なし</p>";
   C.forEach((c,i)=>{
-    const sh = sy>0 ? Math.floor(sy/(c.price*100))*100 : 0;
+    // 株数 = 1枠に一番近い100株単位(切り上げもある)。100株が1枠の1.5倍を超える銘柄は見送り(s1_dev30_combo.py lot、2026-12-13)
+    let n100 = sy>0 ? Math.round(sy/(c.price*100)) : 0;
+    if (sy>0 && n100===0 && c.price*100 <= sy*1.5) n100 = 1;
+    const sh = n100*100;
     const amt = sh*c.price;
-    const size = sy<=0 ? "" : (sh>0 ? `<b>${sh.toLocaleString()}株</b>(約${yen(amt/10000)}万円)` : `<span class='warn'>100株で約${yen(c.price*100/10000)}万円。1枠を超えるので見送り</span>`);
+    const size = sy<=0 ? "" : (sh>0 ? `<b>${sh.toLocaleString()}株</b>(約${yen(amt/10000)}万円${amt>sy*1.05?"・1枠より少し多い":""})` : `<span class='warn'>100株で約${yen(c.price*100/10000)}万円。1枠の1.5倍を超えるので見送り(次の候補へ)</span>`);
     const mark = c.hit ? "<span class='tag hitt'>条件を満たしている</span>" : `<span class='tag'>あと${(c.gap*100).toFixed(1)}%</span>`;
     let rule;
     if (c.m===2) rule = `14:50に <b>${yen(c.line)}円以下</b>なら引成で買う ${size}<br>`+
