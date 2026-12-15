@@ -1,44 +1,42 @@
 {
- "date": "2026-12-14",
+ "date": "2026-12-15",
  "pair": {
   "6981-6976": {
-   "z930": 0.01634,
+   "z930": -0.02436,
    "in": true,
    "done": true,
    "remind": false,
-   "sign": 1
+   "sign": -1
   },
   "4062-6981": {
-   "z930": 0.01869,
-   "in": true,
-   "done": true,
-   "remind": false,
-   "sign": 1
-  },
-  "4062-6890": {
-   "z930": 0.0275,
-   "in": true,
-   "done": false,
-   "remind": false,
-   "sign": 1
-  },
-  "6871-6890": {
-   "z930": -0.00193,
+   "z930": 0.00301,
    "in": false,
    "done": false,
    "remind": false
   },
-  "285A-6920": {
-   "z930": -0.05307,
+  "4062-6890": {
+   "z930": 0.0054,
+   "in": false,
+   "done": false,
+   "remind": false
+  },
+  "6857-6941": {
+   "z930": -0.01917,
    "in": true,
    "done": false,
    "remind": false,
    "sign": -1
   },
-  "6857-6941": {
-   "z930": 0.02006,
-   "in": true,
+  "6871-6890": {
+   "z930": -0.00408,
+   "in": false,
    "done": false,
+   "remind": false
+  },
+  "285A-6920": {
+   "z930": 0.03654,
+   "in": true,
+   "done": true,
    "remind": false,
    "sign": 1
   }
