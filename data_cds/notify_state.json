@@ -1,44 +1,44 @@
 {
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "pair": {
   "6981-6976": {
-   "z930": -0.02436,
+   "z930": 0.00078,
+   "in": false,
+   "done": false,
+   "remind": false
+  },
+  "4062-6981": {
+   "z930": -0.03777,
+   "in": true,
+   "done": false,
+   "remind": false,
+   "sign": -1
+  },
+  "4062-6890": {
+   "z930": -0.03679,
+   "in": true,
+   "done": false,
+   "remind": false,
+   "sign": -1
+  },
+  "6857-6941": {
+   "z930": -0.01503,
    "in": true,
    "done": true,
    "remind": false,
    "sign": -1
   },
-  "4062-6981": {
-   "z930": 0.00301,
-   "in": false,
-   "done": false,
-   "remind": false
-  },
-  "4062-6890": {
-   "z930": 0.0054,
-   "in": false,
-   "done": false,
-   "remind": false
-  },
-  "6857-6941": {
-   "z930": -0.01917,
-   "in": true,
-   "done": false,
-   "remind": true,
-   "sign": -1
-  },
   "6871-6890": {
-   "z930": -0.00408,
+   "z930": -0.00059,
    "in": false,
    "done": false,
    "remind": false
   },
   "285A-6920": {
-   "z930": 0.03654,
-   "in": true,
-   "done": true,
-   "remind": false,
-   "sign": 1
+   "z930": -0.00098,
+   "in": false,
+   "done": false,
+   "remind": false
   }
  },
  "buy": []
