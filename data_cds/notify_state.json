@@ -25,7 +25,7 @@
    "z930": 0.02683,
    "in": true,
    "done": false,
-   "remind": false,
+   "remind": true,
    "sign": 1
   },
   "6871-6890": {
@@ -38,7 +38,7 @@
    "z930": -0.05131,
    "in": true,
    "done": false,
-   "remind": false,
+   "remind": true,
    "sign": -1
   }
  },
