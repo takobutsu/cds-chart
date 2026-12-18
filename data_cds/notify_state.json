@@ -1,44 +1,45 @@
 {
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "pair": {
   "6981-6976": {
-   "z930": 0.00203,
+   "z930": -0.00798,
    "in": false,
    "done": false,
    "remind": false
   },
   "4062-6981": {
-   "z930": 0.01026,
-   "in": false,
+   "z930": 0.0266,
+   "in": true,
    "done": false,
-   "remind": false
+   "remind": false,
+   "sign": 1
   },
   "4062-6890": {
-   "z930": 0.02355,
+   "z930": 0.02097,
    "in": true,
-   "done": true,
+   "done": false,
    "remind": false,
    "sign": 1
   },
   "6857-6941": {
-   "z930": 0.02571,
+   "z930": 0.02683,
    "in": true,
    "done": false,
-   "remind": true,
+   "remind": false,
    "sign": 1
   },
   "6871-6890": {
-   "z930": -0.00487,
+   "z930": 0.01094,
    "in": false,
    "done": false,
    "remind": false
   },
   "285A-6920": {
-   "z930": 0.05281,
+   "z930": -0.05131,
    "in": true,
    "done": false,
-   "remind": true,
-   "sign": 1
+   "remind": false,
+   "sign": -1
   }
  },
  "buy": []
